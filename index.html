@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grimoire d'Anniversaire — Épreuves & Cadeaux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090c18;
+      --gold: #e6be6a;
+      --gold-bright: #ffd982;
+      --gold-dim: rgba(230, 190, 106, 0.25);
+      --ink: #24190e;
+      --text: #f5efe2;
+      --muted: #b7aec9;
+      --accent-crimson: #9e2a2b;
+      --accent-emerald: #1f6f54;
+      --accent-sapphire: #264d8c;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(230, 190, 106, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(76, 110, 245, 0.14), transparent 40%),
+        linear-gradient(180deg, #070a14 0%, #0d1324 55%, #080b16 100%);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 78px;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 28% 72%, rgba(255,220,140,0.6), transparent),
+        radial-gradient(2px 2px at 66% 14%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 82% 58%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 45% 42%, rgba(255,220,140,0.45), transparent),
+        radial-gradient(1px 1px at 91% 84%, rgba(255,255,255,0.6), transparent);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 4.5vw, 2.45rem);
+      text-align: center;
+      text-shadow: 0 0 24px rgba(230, 190, 106, 0.25);
+    }
+
+    h2 { font-size: clamp(1.2rem, 3.2vw, 1.65rem); margin-bottom: 10px; }
+    h3 { font-size: 1.12rem; margin-bottom: 8px; }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(24, 32, 56, 0.92), rgba(14, 19, 35, 0.96));
+      border: 1px solid var(--gold-dim);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+
+    .gold-border {
+      border-color: rgba(230, 190, 106, 0.55);
+      box-shadow: 0 0 28px rgba(230, 190, 106, 0.12), var(--shadow);
+    }
+
+    .gift-banner {
+      background: linear-gradient(135deg, rgba(31, 111, 84, 0.35), rgba(230, 190, 106, 0.24));
+      border: 1.5px solid var(--gold-bright);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 0 24px rgba(230, 190, 106, 0.2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold), #c7963e);
+      color: #1b1206;
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 20px rgba(230, 190, 106, 0.28);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px rgba(230, 190, 106, 0.42);
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: rgba(230, 190, 106, 0.12);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-dim);
+      box-shadow: none;
+    }
+
+    .btn-small { padding: 7px 14px; font-size: 0.78rem; }
+
+    .hidden { display: none !important; }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .time-box {
+      background: rgba(9, 12, 24, 0.8);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .time-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 5vw, 2.3rem);
+      color: var(--gold-bright);
+      display: block;
+    }
+
+    .time-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .alert-banner {
+      background: linear-gradient(135deg, rgba(158, 42, 43, 0.35), rgba(230, 190, 106, 0.22));
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 18px;
+      animation: pulseGold 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 rgba(230, 190, 106, 0.15); }
+      50% { box-shadow: 0 0 26px rgba(230, 190, 106, 0.35); }
+    }
+
+    .slots-list, .version-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .slot-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+    }
+
+    .slot-pill.done {
+      background: rgba(31, 111, 84, 0.32);
+      border-color: rgba(82, 204, 159, 0.5);
+      color: #b8f2dc;
+    }
+
+    .slot-pill.active {
+      background: rgba(230, 190, 106, 0.25);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .wheel-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 16px 0;
+    }
+
+    .wheel-pointer {
+      width: 0; height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 26px solid var(--gold-bright);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+      margin-bottom: -8px;
+      z-index: 2;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      border: 6px solid var(--gold);
+      box-shadow: 0 0 30px rgba(230, 190, 106, 0.25), inset 0 0 25px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+
+    .wheel-disc {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--accent-crimson) 0deg 120deg,
+        var(--accent-emerald) 120deg 240deg,
+        var(--accent-sapphire) 240deg 360deg
+      );
+      transition: transform 4s cubic-bezier(0.17, 0.85, 0.18, 1);
+      position: relative;
+    }
+
+    .wheel-label {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform-origin: 0 0;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff8e7;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+      width: 110px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .parchment-box {
+      background: linear-gradient(180deg, #f8efd8, #ebd8ae);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 20px;
+      border: 2px solid #b58d46;
+      box-shadow: inset 0 0 24px rgba(122, 82, 22, 0.18);
+      margin-top: 14px;
+    }
+
+    .parchment-box h3, .parchment-box h4 { color: #4a2312; }
+
+    .rebus-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .rebus-tile {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid #8d6322;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      color: #24190e;
+    }
+
+    .rebus-emoji {
+      font-size: 1.8rem;
+      line-height: 1.2;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .rebus-caption {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #4a2312;
+      display: block;
+    }
+
+    .rebus-sub {
+      font-size: 0.8rem;
+      color: #5c4024;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      justify-content: flex-start !important;
+      text-align: left !important;
+      color: #24190e !important;
+      background: rgba(255, 255, 255, 0.62) !important;
+      border: 1px solid #8d6322 !important;
+    }
+
+    .quiz-option.correct {
+      background: rgba(31, 111, 84, 0.25) !important;
+      border-color: #1f6f54 !important;
+      font-weight: 700;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(158, 42, 43, 0.2) !important;
+      border-color: #9e2a2b !important;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(9, 12, 24, 0.85);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    .feedback { margin-top: 10px; font-weight: 700; }
+    .ok { color: #1b6b4d; }
+    .err { color: #a32627; }
+
+    .gifts-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gift-item {
+      background: rgba(9, 12, 24, 0.65);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .test-panel {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(8, 11, 20, 0.96);
+      border-top: 1px solid rgba(230, 190, 106, 0.35);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 50;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="container">
+    <div class="topbar-controls">
+      <span style="color: var(--muted); font-size: 0.95rem;">✨ Édition Spéciale Anniversaire</span>
+      <button class="btn btn-secondary btn-small" id="soundToggleBtn" type="button">🔔 Son : Activé</button>
+    </div>
+
+    <!-- ÉCRAN 1 : MINUTEUR JUSQU'À DEMAIN 00H01 -->
+    <section id="lockScreen" class="card gold-border">
+      <h1>Le Grimoire S'ouvrira Bientôt</h1>
+      <p class="subtitle">Prépare ta baguette... ouverture officielle le <strong>29 novembre 2026 à 00h01</strong>.</p>
+
+      <div class="countdown-grid" aria-live="polite">
+        <div class="time-box"><span class="time-num" id="cdDays">00</span><span class="time-label">Jours</span></div>
+        <div class="time-box"><span class="time-num" id="cdHours">00</span><span class="time-label">Heures</span></div>
+        <div class="time-box"><span class="time-num" id="cdMins">00</span><span class="time-label">Minutes</span></div>
+        <div class="time-box"><span class="time-num" id="cdSecs">00</span><span class="time-label">Secondes</span></div>
+      </div>
+
+      <p style="text-align:center; color: var(--muted);">
+        Créneaux du jour : 10h, 11h, 12h, 14h, 15h, 16h, 17h et 18h — chaque épreuve te fait gagner un cadeau !
+      </p>
+    </section>
+
+    <!-- ÉCRAN 2 : EXPÉRIENCE DÉBLOQUÉE -->
+    <main id="mainApp" class="hidden">
+      <header class="card gold-border" style="text-align:center;">
+        <h1>Joyeux Anniversaire, Mon Cœur</h1>
+        <p class="subtitle">
+          <!-- PERSO : remplace ce message d'accueil par le tien -->
+          À chaque créneau, fais tourner la roue et remporte un nouveau cadeau !
+        </p>
+
+        <div style="margin-top:14px;">
+          <div style="font-size:0.95rem; color: var(--muted);">Créneaux du jour (10h → 18h) :</div>
+          <div class="slots-list" id="slotsList"></div>
+        </div>
+      </header>
+
+      <!-- ALERTE CRÉNEAU -->
+      <section id="slotAlertBox" class="alert-banner hidden" role="alert">
+        <h2 id="alertTitle">⚡ Alerte Hibou Express !</h2>
+        <p id="alertText">Un nouveau créneau de jeu vient de sonner. Fais tourner la roue magique !</p>
+        <div style="margin-top:12px;">
+          <button class="btn btn-small" id="ackAlertBtn" type="button">Lancer le créneau</button>
+        </div>
+      </section>
+
+      <!-- CADEAU DÉBLOQUÉ -->
+      <section id="giftUnlockedBox" class="gift-banner hidden" aria-live="polite">
+        <h2>🎁 Cadeau Débloqué !</h2>
+        <p id="giftUnlockedTitle" style="font-size:1.15rem; color: var(--gold-bright); font-weight:700;"></p>
+        <p id="giftUnlockedDesc" style="margin-top:4px;"></p>
+      </section>
+
+      <!-- ROUE MAGIQUE -->
+      <section class="card" id="wheelSection">
+        <h2>🎡 La Roue des Trois Épreuves</h2>
+        <p style="color: var(--muted);">
+          Fais tourner la roue pour tirer l'un des 3 jeux — ou clique directement sur l'épreuve de ton choix.
+        </p>
+
+        <div class="wheel-wrapper">
+          <div class="wheel-pointer"></div>
+          <div class="wheel-stage">
+            <div class="wheel-disc" id="wheelDisc">
+              <div class="wheel-label" style="transform: rotate(60deg) translate(32px, -10px);">Carte du Maraudeur</div>
+              <div class="wheel-label" style="transform: rotate(180deg) translate(32px, -10px);">Choixpeau Magique</div>
+              <div class="wheel-label" style="transform: rotate(300deg) translate(32px, -10px);">Potions & Sortilèges</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;">
+            <button class="btn" id="spinBtn" type="button">✨ Faire tourner la roue</button>
+          </div>
+        </div>
+
+        <div id="wheelResult" class="hidden" style="text-align:center; margin-top:12px;">
+          <p id="wheelResultText" style="font-size:1.15rem; color: var(--gold-bright);"></p>
+          <div style="margin-top:10px;">
+            <button class="btn" id="playDrawnGameBtn" type="button">Jouer à l'épreuve tirée</button>
+          </div>
+        </div>
+
+        <div class="choice-row">
+          <button class="btn btn-secondary btn-small" data-open-game="marauder" type="button">🗺️ Carte du Maraudeur</button>
+          <button class="btn btn-secondary btn-small" data-open-game="sorting" type="button">🎩 Choixpeau Magique</button>
+          <button class="btn btn-secondary btn-small" data-open-game="potions" type="button">🧪 Potions & Sortilèges</button>
+        </div>
+      </section>
+
+      <!-- JEU 1 : CARTE DU MARAUDEUR (4 VERSIONS / LOCALISATION DANS LA MAISON) -->
+      <section id="game-marauder" class="card hidden">
+        <h2>🗺️ La Carte du Maraudeur</h2>
+        <p style="color: var(--muted);">
+          Localise le personnage caché dans la maison grâce à l'indice, puis valide la version pour gagner un cadeau
+          (<strong id="marauderValidatedCount" style="color:var(--gold-bright);">0/4</strong> validées).
+        </p>
+
+        <div class="version-tabs" id="marauderTabs"></div>
+
+        <div class="parchment-box">
+          <h3 id="marauderCharTitle"></h3>
+          <p id="marauderClueText"></p>
+          <p id="marauderRoomHint" style="margin-top:8px; font-style:italic;"></p>
+          <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-small" id="validateMarauderBtn" type="button">📍 Personnage localisé — Valider & Cadeau</button>
+            <button class="btn btn-secondary btn-small" style="color:#24190e; border-color:#7a5216;" id="closeGame1" type="button">Retour à la roue</button>
+          </div>
+          <p id="marauderFeedback" class="feedback"></p>
+        </div>
+      </section>
+
+      <!-- JEU 2 : CHOIXPEAU MAGIQUE (4 VERSIONS DE 5 QUESTIONS FACILES) -->
+      <section id="game-sorting" class="card hidden">
+        <h2>🎩 Le Choixpeau Magique — Quiz Facile</h2>
+        <p style="color: var(--muted);">4 versions de 5 questions sur l'univers Harry Potter. Complète les 5 questions d'une version pour gagner ton cadeau !</p>
+
+        <div class="version-tabs" id="sortingTabs"></div>
+
+        <div class="parchment-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 id="sortingVersionHeading"></h3>
+            <span id="sortingProgressBadge" style="font-weight:700; color:#4a2312;">Question 1 / 5</span>
+          </div>
+
+          <p id="sortingQuestionText" style="font-size:1.12rem; font-weight:600; margin-top:8px;"></p>
+          <div id="sortingOptions" style="display:flex; flex-direction:column; gap:8px; margin-top:12px;"></div>
+          <p id="sortingFeedback" class="feedback"></p>
+
+          <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-small hidden" id="nextSortingQuestionBtn" type="button">Question suivante</button>
+            <button class="btn btn-secondary btn-small" style="color:#24190e; border-color:#7a5216;" id="restartSortingVersionBtn" type="button">Recommencer cette version</button>
+            <button class="btn btn-secondary btn-small" style="color:#24190e; border-color:#7a5216;" id="closeGame2" type="button">Retour à la roue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- JEU 3 : POTIONS & SORTILÈGES (4 RÉBUS VISUELS DE PERSONNAGES) -->
+      <section id="game-potions" class="card hidden">
+        <h2>🧪 Potions & Sortilèges — Rébus de Personnages</h2>
+        <p style="color: var(--muted);">Assemble les indices visuels pour deviner quel personnage de Harry Potter se cache dans la potion !</p>
+
+        <div class="version-tabs" id="potionsTabs"></div>
+
+        <div class="parchment-box">
+          <h3 id="potionRebusTitle"></h3>
+          <div class="rebus-cards" id="potionRebusCards"></div>
+          <p id="potionRebusHint" style="font-style:italic;"></p>
+
+          <input type="text" id="potionAnswerInput" placeholder="Nom du personnage..." autocomplete="off" />
+          <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-small" id="checkPotionBtn" type="button">Valider le personnage & Cadeau</button>
+            <button class="btn btn-secondary btn-small" style="color:#24190e; border-color:#7a5216;" id="closeGame3" type="button">Retour à la roue</button>
+          </div>
+          <p id="potionFeedback" class="feedback"></p>
+        </div>
+      </section>
+
+      <!-- COFFRE DES CADEAUX GAGNÉS -->
+      <section class="card gold-border" id="giftsVaultSection">
+        <h2>🧳 Ton Coffre à Cadeaux</h2>
+        <p style="color: var(--muted);">Tous les cadeaux gagnés au fil de ta journée s'ajoutent ici :</p>
+        <ul class="gifts-list" id="giftsVaultList">
+          <li class="gift-item" style="color: var(--muted);">Aucun cadeau débloqué pour l'instant — lance une épreuve !</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- PANNEAU DE TEST (ajoute la classe "hidden" sur cette div pour le masquer le jour J) -->
+  <div class="test-panel" id="testPanel">
+    <strong style="color: var(--gold);">🛠️ Mode Test :</strong>
+    <button class="btn btn-secondary btn-small" id="testUnlockBtn" type="button">Débloquer site</button>
+    <button class="btn btn-secondary btn-small" id="testRelockBtn" type="button">Remettre minuteur</button>
+    <button class="btn btn-secondary btn-small" id="testAlertBtn" type="button">Simuler alerte créneau</button>
+    <button class="btn btn-secondary btn-small" id="testResetBtn" type="button">Réinitialiser mémoires</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DONNÉES PERSONNALISABLES ("À TA SAUCE")
+    // =========================================================================
+
+    const SCHEDULE_HOURS = [10, 11, 12, 14, 15, 16, 17, 18];
+
+    // PERSO — Cadeaux associés aux épreuves (remplace par tes vrais cadeaux)
+    const GIFT_POOL = [
+      { title: "Cadeau #1 — Surprise du matin", desc: "À récupérer là où tu prends ton petit-déjeuner ou ta boisson chaude." },
+      { title: "Cadeau #2 — Trésor de la Carte", desc: "Un petit cadeau caché près du lieu du personnage trouvé." },
+      { title: "Cadeau #3 — Le Choix du Choixpeau", desc: "Tu choisis notre prochaine douceur ou activité du jour." },
+      { title: "Cadeau #4 — Élixir Spécial", desc: "Ta gourmandise préférée ou une boisson surprise t'attend." },
+      { title: "Cadeau #5 — Pause Magique", desc: "Un massage ou un moment détente rien que pour toi." },
+      { title: "Cadeau #6 — Secret de la Maison", desc: "Un cadeau glissé dans l'un de tes coins préférés." },
+      { title: "Cadeau #7 — Vœu du Jour", desc: "Un vœu / une attention spéciale à réclamer quand tu veux." },
+      { title: "Cadeau #8 — Grande Surprise Finale", desc: "Le bouquet final de ton anniversaire — à découvrir ensemble !" }
+    ];
+
+    // JEU 1 : CARTE DU MARAUDEUR — 4 versions (personnages à localiser dans la maison)
+    const MARAUDER_VERSIONS = [
+      {
+        versionName: "Version 1",
+        character: "Severus Rogue",
+        clue: "Le maître des potions sombre et mystérieux prépare ses mixtures là où l'on se lave et se prépare.",
+        roomHint: "Indice de lieu : cherche dans la salle de bain."
+      },
+      {
+        versionName: "Version 2",
+        character: "Albus Dumbledore",
+        clue: "Le sage directeur à longue barbe blanche aime se poser là où tout le monde se détend et discute.",
+        roomHint: "Indice de lieu : cherche dans le salon."
+      },
+      {
+        versionName: "Version 3",
+        character: "Harry Potter",
+        clue: "Le Survivant a toujours faim après l'aventure et rôde là où se préparent les repas et douceurs.",
+        roomHint: "Indice de lieu : cherche dans la cuisine."
+      },
+      {
+        versionName: "Version 4",
+        character: "Ron Weasley",
+        clue: "Toujours prêt à monter ou descendre l'aventure marche après marche, à mi-chemin entre deux étages.",
+        roomHint: "Indice de lieu : cherche dans les escaliers."
+      }
+    ];
+
+    // JEU 2 : CHOIXPEAU MAGIQUE — 4 versions de 5 questions (niveau facile)
+    const SORTING_VERSIONS = [
+      {
+        versionName: "Version 1",
+        questions: [
+          { q: "Comment s'appelle l'école de sorcellerie d'Harry Potter ?", options: ["Poudlard", "Beauxbâtons", "Durmstrang"], answer: 0 },
+          { q: "Quelle est la maison d'Harry, Ron et Hermione ?", options: ["Serpentard", "Gryffondor", "Poufsouffle"], answer: 1 },
+          { q: "Quel est l'animal de compagnie d'Harry ?", options: ["Un chat", "Un crapaud", "Une chouette blanche"], answer: 2 },
+          { q: "Quel sport se joue sur des balais volants ?", options: ["Le Quidditch", "Le Moldu-ball", "La Coupe de Feu"], answer: 0 },
+          { q: "Comment s'appelle le directeur de Poudlard au début de la saga ?", options: ["Rogue", "Dumbledore", "Fudge"], answer: 1 }
+        ]
+      },
+      {
+        versionName: "Version 2",
+        questions: [
+          { q: "Quel sortilège fait léviter les objets ?", options: ["Wingardium Leviosa", "Expecto Patronum", "Avada Kedavra"], answer: 0 },
+          { q: "Quel sortilège allume le bout de la baguette ?", options: ["Nox", "Lumos", "Alohomora"], answer: 1 },
+          { q: "Quel objet choisit la maison des élèves à Poudlard ?", options: ["Le Choixpeau magique", "La Carte du Maraudeur", "Le Retourneur de Temps"], answer: 0 },
+          { q: "Sur quel quai de la gare de King's Cross prend-on le Poudlard Express ?", options: ["Le quai 7 ¾", "Le quai 9 ¾", "Le quai 10 ½"], answer: 1 },
+          { q: "Quelle est la boisson célèbre des sorciers à Pré-au-Lard ?", options: ["La Bièraubeurre", "Le Jus de Citrouille", "Le Vin de Feu"], answer: 0 }
+        ]
+      },
+      {
+        versionName: "Version 3",
+        questions: [
+          { q: "Quel est le prénom de Rogue, le professeur de Potions ?", options: ["Severus", "Albus", "Remus"], answer: 0 },
+          { q: "Quel objet rend invisible celui qui le porte ?", options: ["La Cape d'Invisibilité", "La Pensine", "La baguette de Sureau"], answer: 0 },
+          { q: "Quel est le nom du dragon de compagnie d'Hagrid dans le tome 1 ?", options: ["Norbert", "Fumseck", "Croûtard"], answer: 0 },
+          { q: "Quel objet permet de voir les lieux et les déplacements à Poudlard ?", options: ["La Carte du Maraudeur", "Le Miroir du Risèd", "La Vif d'Or"], answer: 0 },
+          { q: "Quelle est la maison associée au blaireau et à la loyauté ?", options: ["Serdaigle", "Poufsouffle", "Gryffondor"], answer: 1 }
+        ]
+      },
+      {
+        versionName: "Version 4",
+        questions: [
+          { q: "Quelle balle dorée et ailée faut-il attraper au Quidditch ?", options: ["Le Cognard", "Le Vif d'Or", "Le Souaffle"], answer: 1 },
+          { q: "Quel est le prénom de la meilleure amie d'Harry et Ron ?", options: ["Ginny", "Hermione", "Luna"], answer: 1 },
+          { q: "Quel sortilège ouvre les portes verrouillées ?", options: ["Alohomora", "Expelliarmus", "Riddikulus"], answer: 0 },
+          { q: "Quel est le nom de la banque des sorciers tenue par des gobelins ?", options: ["Gringotts", "Zonko", "Honeydukes"], answer: 0 },
+          { q: "Quel sortilège désarme l'adversaire ?", options: ["Expelliarmus", "Lumos", "Incendio"], answer: 0 }
+        ]
+      }
+    ];
+
+    // JEU 3 : POTIONS & SORTILÈGES — 4 rébus visuels de personnages
+    const POTION_REBUS_VERSIONS = [
+      {
+        versionName: "Rébus 1",
+        title: "Potion de l'Ennemi Juré",
+        tiles: [
+          { emoji: "✈️", label: "Vol d'avion", sub: "Vol", customImg: "" },
+          { emoji: "⚰️💀💀", label: "Deux squelettes dans un cercueil", sub: "2 morts", customImg: "" }
+        ],
+        hint: "Lis les éléments à voix haute pour retrouver le nom du personnage.",
+        answers: ["voldemort", "lord voldemort", "tom jedusor"]
+      },
+      {
+        versionName: "Rébus 2",
+        title: "Potion de la Grande Lectrice",
+        tiles: [
+          { emoji: "💇‍♀️🇬🇧", label: "Cheveux + drapeau anglais", sub: "Hair", customImg: "" },
+          { emoji: "🍞", label: "Mie de pain", sub: "Mie", customImg: "" },
+          { emoji: "1️⃣🇬🇧", label: "Chiffre 1 (Royaume-Uni)", sub: "One", customImg: "" }
+        ],
+        hint: "Mélange d'anglais et de français : Hair + Mie + One...",
+        answers: ["hermione", "hermione granger"]
+      },
+      {
+        versionName: "Rébus 3",
+        title: "Potion du Vieux Sage",
+        tiles: [
+          { emoji: "🐘", label: "Dumbo", sub: "Dumb...", customImg: "" },
+          { emoji: "🥣", label: "Bol", sub: "...bol...", customImg: "" },
+          { emoji: "💰✨", label: "Trésor avec beaucoup d'or", sub: "...d'or", customImg: "" }
+        ],
+        hint: "Dumbo + Bol + beaucoup d'or...",
+        answers: ["dumbledore", "albus dumbledore"]
+      },
+      {
+        versionName: "Rébus 4",
+        title: "Potion du Survivant",
+        tiles: [
+          { emoji: "😱", label: "Cri 'Ah !'", sub: "Ah", customImg: "" },
+          { emoji: "🍚", label: "Bol de riz", sub: "Riz", customImg: "" },
+          { emoji: "🪴", label: "Pot de fleur", sub: "Pot", customImg: "" },
+          { emoji: "🕒", label: "L'heure", sub: "Heure", customImg: "" }
+        ],
+        hint: "Ah + Riz + Pot + Heure (prononcé ensemble)...",
+        answers: ["harry potter", "harry"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. ÉTAT, SON & CADEAUX (CLÉS PROPRES POUR LE JOUR J)
+    // =========================================================================
+
+    // Cible d'ouverture : 29 novembre 2026 à 00h01 (heure locale)
+    const unlockTarget = new Date(2026, 10, 29, 0, 1, 0, 0);
+
+    let soundEnabled = true;
+    let manualUnlock = localStorage.getItem("hp_final_manual_unlock") === "1";
+    let alertedSlots = JSON.parse(localStorage.getItem("hp_final_alerted_slots") || "[]");
+    let wonGifts = JSON.parse(localStorage.getItem("hp_final_won_gifts") || "[]");
+    let giftCursor = Number(localStorage.getItem("hp_final_gift_cursor") || "0");
+    let marauderValidated = JSON.parse(localStorage.getItem("hp_final_marauder_val") || "[]");
+    let sortingCompletedVersions = JSON.parse(localStorage.getItem("hp_final_sorting_done") || "[]");
+    let potionCompletedVersions = JSON.parse(localStorage.getItem("hp_final_potion_done") || "[]");
+
+    let currentWheelRotation = 0;
+    let drawnGameKey = null;
+
+    let currentMarauderIdx = 0;
+    let currentSortingVersionIdx = 0;
+    let currentSortingQIdx = 0;
+    let sortingCorrectCount = 0;
+    let sortingAnsweredCurrent = false;
+    let currentPotionIdx = 0;
+
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+          gain.gain
